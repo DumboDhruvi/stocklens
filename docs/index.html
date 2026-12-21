@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockLens — Technical Analysis &amp; Price Forecasting</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c30;
+      --surface-alt: #182640;
+      --border: #253659;
+      --text: #eaf0ff;
+      --muted: #9eb2d6;
+      --accent: #34d399;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top left, #0f2938 0%, var(--bg) 50%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 54px; border-bottom: 1px solid var(--border); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff, #6ee7b7, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { max-width: 720px; font-size: 1.1rem; color: var(--muted); margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06131c;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.6rem; margin-bottom: 12px; }
+    .lead { color: var(--muted); margin-bottom: 24px; max-width: 740px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+    pre {
+      background: #070d18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    footer {
+      padding: 32px 0 46px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">v1.0.0 Released</span>
+        <span class="badge">Python 3.10+</span>
+        <span class="badge">Streamlit Dashboard</span>
+        <span class="badge">Offline-Ready</span>
+        <span class="badge">MIT License</span>
+      </div>
+      <h1>StockLens</h1>
+      <p class="subtitle">
+        Technical indicator engineering and sliding-window stock price forecasting with an
+        interactive Streamlit dashboard. Supports live Yahoo Finance data or deterministic offline
+        synthetic OHLCV simulation out of the box.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/DumboDhruvi/stocklens">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/DumboDhruvi/stocklens/releases">Releases</a>
+        <a class="btn btn-secondary" href="#quickstart">Quickstart</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Features</h2>
+      <p class="lead">Extracted and modernized from <code>stocklens2.ipynb</code> into a tested, modular Python package.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Technical Indicators</h3>
+          <p>Pure <code>pandas</code>/<code>numpy</code> RSI (14), MACD (12/26/9), Bollinger Bands, Volatility, SMA_50, and EMA_200.</p>
+        </div>
+        <div class="card">
+          <h3>Offline-First Pipeline</h3>
+          <p>Gracefully falls back to deterministic synthetic OHLCV series when offline or when <code>yfinance</code> is not installed.</p>
+        </div>
+        <div class="card">
+          <h3>Forecasting Engine</h3>
+          <p>Chronological sliding-window Ridge regression predictor with fixed 1D inverse scaling and MAE/RMSE/MAPE/R² metrics.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive Dashboard</h3>
+          <p>Streamlit UI featuring Price/Bollinger/MA charts, RSI/MACD panels, and next-day price forecasts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <pre>git clone https://github.com/DumboDhruvi/stocklens.git
+cd stocklens
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev,ui]"
+
+# Launch the interactive dashboard (works offline)
+streamlit run app.py
+
+# Run tests &amp; lint
+ruff check src tests app.py
+pytest --tb=short</pre>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 StockLens · MIT License</span>
+    <span>
+      <a href="https://github.com/DumboDhruvi/stocklens">Repository</a> ·
+      <a href="https://github.com/DumboDhruvi/stocklens/blob/main/CHANGELOG.md">Changelog</a>
+    </span>
+  </footer>
+</body>
+</html>
